@@ -149,8 +149,8 @@
         "Alpha Component" : 1,
         "Green Component" : 0.77647058820000003
       },
-      "Scrollback Lines" : 10000,
-      "Normal Font" : "GeistMonoNFM 13",
+      "Unlimited Scrollback" : true,
+      "Normal Font" : "GeistMonoNFM 15",
       "Ansi 13 Color" : {
         "Red Component" : 0.69803921570000005,
         "Color Space" : "sRGB",
