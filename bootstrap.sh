@@ -98,6 +98,8 @@ if [[ -f "$DOTFILES_DIR/Brewfile" ]]; then
     done
     brew bundle install --verbose
     log_success "Packages installed from Brewfile"
+    # Pre-commit hooks for this repo (shellcheck, shfmt, stylua, gitleaks)
+    (cd "$DOTFILES_DIR" && lefthook install) && log_success "lefthook hooks installed"
 else
     log_error "Brewfile not found in $DOTFILES_DIR"
     exit 1
