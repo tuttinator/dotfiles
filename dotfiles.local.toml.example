@@ -2,6 +2,11 @@
 # Copy to dotfiles.local.toml (gitignored) and edit.
 # Any key left unset falls back to the defaults hard-coded in bootstrap.sh.
 
+# iTerm2 font size for the Main (and inherited SSH) profile on this machine.
+# Leave unset to use the size in iterm2/DynamicProfiles/main.json.
+[iterm]
+# font_size = 13
+
 # Raspberry Pi SD-card provisioning. Consumed by bootstrap-pi-sd.sh.
 # Leave the [pi] block out entirely if you don't provision Pis from this machine.
 [pi]

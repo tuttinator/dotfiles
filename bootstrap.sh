@@ -396,7 +396,29 @@ fi
 # reports a Tailscale host
 ITERM_PROFILES="$HOME/Library/Application Support/iTerm2/DynamicProfiles"
 mkdir -p "$ITERM_PROFILES"
-backup_and_link "$DOTFILES_DIR/iterm2/DynamicProfiles/main.json" "$ITERM_PROFILES/main.json"
+# [iterm] font_size in dotfiles.local.toml overrides Main's font size on this
+# machine. Main is then written as a copy rather than linked, so rerun
+# bootstrap after editing main.json. SSH inherits the size from Main.
+ITERM_FONT_SIZE="$(
+    python3 - "$DOTFILES_DIR/dotfiles.local.toml" 2>/dev/null <<'PY' || true
+import sys, tomllib
+with open(sys.argv[1], "rb") as f:
+    print(tomllib.load(f).get("iterm", {}).get("font_size", ""))
+PY
+)"
+ITERM_MAIN="$ITERM_PROFILES/main.json"
+if [[ -n "$ITERM_FONT_SIZE" ]]; then
+    [[ -L "$ITERM_MAIN" ]] && rm "$ITERM_MAIN"
+    jq --arg size "$ITERM_FONT_SIZE" \
+        '.Profiles[0]["Normal Font"] |= sub(" [0-9.]+$"; " " + $size)' \
+        "$DOTFILES_DIR/iterm2/DynamicProfiles/main.json" >"$ITERM_MAIN.tmp" &&
+        mv "$ITERM_MAIN.tmp" "$ITERM_MAIN"
+    log_success "Wrote $ITERM_MAIN with font size $ITERM_FONT_SIZE (dotfiles.local.toml)"
+else
+    # Drop a copy written by an earlier font_size override before linking
+    [[ -f "$ITERM_MAIN" && ! -L "$ITERM_MAIN" ]] && rm "$ITERM_MAIN"
+    backup_and_link "$DOTFILES_DIR/iterm2/DynamicProfiles/main.json" "$ITERM_MAIN"
+fi
 backup_and_link "$DOTFILES_DIR/iterm2/DynamicProfiles/ssh.json" "$ITERM_PROFILES/ssh.json"
 
 # aichat (Alt-E in zsh); .zshrc sets AICHAT_CONFIG_DIR to this path.
