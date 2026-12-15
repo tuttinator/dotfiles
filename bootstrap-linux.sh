@@ -42,6 +42,7 @@ sudo apt-get install -y \
     chafa \
     curl \
     fzf \
+    gh \
     git \
     git-lfs \
     gnupg \
@@ -130,6 +131,11 @@ fi
 if [[ "$PI_MODEL" != "zero2w" ]]; then
     "$DOTFILES_DIR/lib/rust.sh"
 fi
+
+###############################################################################
+# 4c. gh-dash (`gh dash`), a gh extension; skipped until gh is logged in
+###############################################################################
+"$DOTFILES_DIR/lib/gh-dash.sh" || log_warning "gh-dash installation failed; continuing"
 
 ###############################################################################
 # 5. Install Antidote (zsh plugin manager)

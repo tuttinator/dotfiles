@@ -14,6 +14,10 @@ run = "lib/figwright.sh"
 description = "Install or update Rust via rustup (stable, rustfmt, clippy, rust-analyzer)"
 run = "lib/rust.sh"
 
+[tasks.gh-dash]
+description = "Install or update gh-dash (`gh dash`), the GitHub PR/issue TUI"
+run = "lib/gh-dash.sh"
+
 [tasks.lint]
 description = "Lint shell and Lua, scan for secrets (lefthook, all files)"
 run = "lefthook run pre-commit --all-files"
@@ -23,7 +27,7 @@ description = "Syntax-check shell, git, and TOML configs"
 run = """
 zsh -n zsh/.zshrc
 zsh -n zsh/.zshrc.linux
-bash -n bootstrap.sh bootstrap-linux.sh lib/common.sh
+bash -n bootstrap.sh bootstrap-linux.sh lib/common.sh lib/gh-dash.sh
 git config --file .config/git/config --list >/dev/null
 mise config ls >/dev/null
 echo "syntax OK"

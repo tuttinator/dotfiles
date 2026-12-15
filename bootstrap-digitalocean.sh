@@ -25,6 +25,7 @@ sudo apt-get install -y \
     btop \
     curl \
     fzf \
+    gh \
     git \
     git-lfs \
     gnupg \
@@ -110,6 +111,11 @@ log_success "Node.js installed via mise (pinned in .config/mise/config.toml)"
 log_info "Installing Claude Code via native installer..."
 curl -fsSL https://claude.ai/install.sh | bash
 log_success "Claude Code installed"
+
+###############################################################################
+# 5b. gh-dash (`gh dash`), a gh extension; skipped until gh is logged in
+###############################################################################
+"$DOTFILES_DIR/lib/gh-dash.sh" || log_warning "gh-dash installation failed; continuing"
 
 ###############################################################################
 # 6. Install Antidote (zsh plugin manager)

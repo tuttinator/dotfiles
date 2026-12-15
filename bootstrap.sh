@@ -542,6 +542,9 @@ if command -v llm &>/dev/null; then
     log_success "llm configured with llm-cmd and gpt-6-luna"
 fi
 
+# gh-dash: `gh dash` TUI for PRs and issues (a gh extension; needs gh logged in)
+"$DOTFILES_DIR/lib/gh-dash.sh" || log_warning "gh-dash installation failed; continuing"
+
 # Setup fzf key bindings and fuzzy completion
 if [[ -d /opt/homebrew/opt/fzf ]]; then
     /opt/homebrew/opt/fzf/install --all --no-bash --no-fish
