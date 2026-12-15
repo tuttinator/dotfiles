@@ -150,7 +150,7 @@
         "Green Component" : 0.77647058820000003
       },
       "Unlimited Scrollback" : true,
-      "Normal Font" : "GeistMonoNFM 15",
+      "Normal Font" : "GeistMonoNFM 13",
       "Ansi 13 Color" : {
         "Red Component" : 0.69803921570000005,
         "Color Space" : "sRGB",
