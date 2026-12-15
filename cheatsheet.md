@@ -51,6 +51,7 @@ Keep it in step with the config: it lives in dotfiles/cheatsheet.md.
 | `hyperfine 'cmd a' 'cmd b'` | Benchmark commands |
 | `hyperfine 'zsh -i -c exit'` | Shell startup time |
 | `watchexec -e lua -- cmd` | Re-run `cmd` when matching files change |
+| `sofka` / `sofka -n ns svc` / `sofka ctx` | Kubernetes TUI (pods, or a namespace and resource; pick a context first) |
 
 ## Git
 
