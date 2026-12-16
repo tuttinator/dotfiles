@@ -98,6 +98,8 @@ brew "opus"
 brew "kubernetes-cli"
 brew "kubectx"
 brew "sofka"        # Kubernetes TUI in Rust (k9s alternative)
+brew "railway"      # Railway CLI (`railway up`, `railway logs`)
+brew "flyctl"       # Fly.io CLI (`fly deploy`, `fly logs`)
 brew "mise"
 brew "lefthook"     # git hooks manager (lefthook.yml) — pre-commit lint + secret scan
 brew "shellcheck"   # shell linter (lefthook)

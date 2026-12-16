@@ -52,6 +52,8 @@ Keep it in step with the config: it lives in dotfiles/cheatsheet.md.
 | `hyperfine 'zsh -i -c exit'` | Shell startup time |
 | `watchexec -e lua -- cmd` | Re-run `cmd` when matching files change |
 | `sofka` / `sofka -n ns svc` / `sofka ctx` | Kubernetes TUI (pods, or a namespace and resource; pick a context first) |
+| `railway up` / `railway logs` | Deploy the linked Railway project / tail its logs (`railway link` first) |
+| `fly deploy` / `fly logs` | Deploy the Fly.io app in this directory / tail its logs |
 
 ## Git
 
